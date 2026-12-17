@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CET138 ePortfolio</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <section class="hero">
+  <p class="label">CET138 · Assignment 1</p>
+  <h1>Full Stack Development ePortfolio</h1>
+  <p class="intro">
+    A demonstration of my understanding of the technologies used to build
+    modern, responsive and interactive web applications.
+  </p>
+  <p class="student">
+    Student name: <strong>Riyana Khadka</strong> &nbsp;|&nbsp;
+    Student ID: <strong>250976948</strong>
+  </p>
+  <a href="#fullstack" class="hero-btn">Explore my portfolio</a>
+</section>
+
+  <nav>
+    <a href="#fullstack">Full stack</a>
+    <a href="#html">HTML</a>
+    <a href="#css">CSS</a>
+    <a href="#bootstrap">Bootstrap</a>
+    <a href="#javascript">JavaScript</a>
+  </nav>
+
+  <main>
+    <section id="fullstack">
+  <h2>What is full stack development?</h2>
+  <p>Full stack development means building every layer of a web application. A full stack developer can work on all of them: the front end is what the user sees in the browser, the back end is server code that processes requests, and the database that stores data permanently. A full stack developer can follow one feature, such as logging in, through all three layers.</p>
+
+  <h3>Demo: the three layers</h3>
+  <button class="btn btn-outline-primary layer-btn" data-layer="front">Front end</button>
+  <button class="btn btn-outline-primary layer-btn" data-layer="back">Back end</button>
+  <button class="btn btn-outline-primary layer-btn" data-layer="db">Database</button>
+  <p id="layer-text" class="mt-3">Click a layer to see what it does.</p>
+  <h3>The code used</h3>
+<pre><code>&lt;button class="btn btn-outline-primary layer-btn" data-layer="front"&gt;Front end&lt;/button&gt;
+&lt;button class="btn btn-outline-primary layer-btn" data-layer="back"&gt;Back end&lt;/button&gt;
+&lt;button class="btn btn-outline-primary layer-btn" data-layer="db"&gt;Database&lt;/button&gt;
+&lt;p id="layer-text" class="mt-3"&gt;Click a layer to see what it does.&lt;/p&gt;
+
+const descriptions = {
+  front: "Front end: what the user sees in the browser.",
+  back: "Back end: server code that processes requests.",
+  db: "Database: where data is stored permanently."
+};
+
+const layerText = document.getElementById("layer-text");
+const layerButtons = document.querySelectorAll("[data-layer]");
+
+layerButtons.forEach(function (button) {
+  button.addEventListener("click", function () {
+    const layer = button.dataset.layer;
+    layerText.textContent = descriptions[layer];
+  });
+});</code></pre>
+
+  <h3>How it works</h3>
+  <p>Each button has a <code>data-layer</code> attribute. JavaScript listens for a click on each button, reads that attribute, and changes the text under the buttons to describe that layer. This shows that each layer has a different job, but they work together as one application. The "layer-text" paragraph is where the new sentence appears, and JavaScript finds it using its id. The layer names in the HTML (front, back and db) must match the names in the descriptions object, or no text will show.</p>
+<h3>Testing and evaluation</h3>
+<p>I tested the demo by clicking each button and checking that the text changed to match the layer. Dividing an application into layers makes it easier to build and fix, because each layer has one job. This demo only shows the front end, though. A real application would also need a server and a database to store and process data, which is where full stack skills are needed.The demo is simple and easy to understand, but the text is fixed inside the code, so a user cannot change it. In future, I would add real back end code so the demo covers more than the front end.</p>
+</section>
+
+<section id="html">
+  <h2>HTML</h2>
+  <p>HTML (HyperText Markup Language) gives a web page its structure using elements made of tags and attributes. Semantic elements such as header, nav, main and section describe what each part of the page is for, which helps screen readers and search engines. Forms let users send data to a server. HTML is the foundation of every web page, and CSS and JavaScript are added on top of it.</p>
+
+  <h3>Demo: a contact form</h3>
+  <form>
+    <p>
+      <label for="name">Name</label><br>
+      <input type="text" id="name" required>
+    </p>
+    <p>
+      <label for="email">Email</label><br>
+      <input type="email" id="email" required>
+    </p>
+    <p>
+      <label for="role">Role</label><br>
+      <select id="role">
+        <option>Front end</option>
+        <option>Back end</option>
+        <option>Full stack</option>
+      </select>
+    </p>
+    <button type="submit">Send</button>
+  </form>
+  <h3>The code used</h3>
+<pre><code>&lt;form&gt;
+  &lt;p&gt;
+    &lt;label for="name"&gt;Name&lt;/label&gt;&lt;br&gt;
+    &lt;input type="text" id="name" required&gt;
+  &lt;/p&gt;
+  &lt;p&gt;
+    &lt;label for="email"&gt;Email&lt;/label&gt;&lt;br&gt;
+    &lt;input type="email" id="email" required&gt;
+  &lt;/p&gt;
+  &lt;p&gt;
+    &lt;label for="role"&gt;Role&lt;/label&gt;&lt;br&gt;
+    &lt;select id="role"&gt;
+      &lt;option&gt;Front end&lt;/option&gt;
+      &lt;option&gt;Back end&lt;/option&gt;
+      &lt;option&gt;Full stack&lt;/option&gt;
+    &lt;/select&gt;
+  &lt;/p&gt;
+  &lt;button type="submit"&gt;Send&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+
+  <h3>How it works</h3>
+  <p>Each label is linked to its input by matching <code>for</code> and <code>id</code>, so clicking the label selects the field. The <code>required</code> attribute and <code>type="email"</code> make the browser check the input before the form is sent. This shows that HTML can validate data without JavaScript. The select element gives the user a fixed list of choices, and the button with type="submit" sends the form.</p>
+<h3>Testing and evaluation</h3>
+<p>I tested the form by clicking Send with empty fields, and the browser showed "Please fill out this field". HTML structure matters because screen readers and search engines use elements such as label, form and section to understand a page. This validation only checks the browser side, so a real application would also check the data on the server. Also, the form does not send the data anywhere yet, because it has no back end to receive it. In future, I would connect it to a server so the messages could be saved. </p>
+</section>
+<section id="css">
+  <h2>CSS</h2>
+  <p>CSS (Cascading Style Sheets) controls how HTML looks. A rule has a selector, which chooses the elements, and properties with values, such as color, padding and border-radius. CSS is kept in a separate file so the design can change without editing the content. CSS also controls layout, such as spacing and alignment, and it can make a page responsive so it fits both phones and computers.</p>
+
+  <h3>Demo: a styled box</h3>
+  <div class="demo-box">Hover over me</div>
+  <h3>Demo: Flexbox layout</h3>
+<div class="flex-demo">
+  <div>One</div>
+  <div>Two</div>
+  <div>Three</div>
+</div>
+
+  <h3>The CSS used</h3>
+<pre><code>.demo-box {
+  background-color: #1d3557;
+  color: white;
+  padding: 30px;
+  border-radius: 16px;
+  text-align: center;
+  transition: background-color 0.3s;
+}
+
+.demo-box:hover {
+  background-color: #e63946;
+}</code></pre>
+
+  <h3>How it works</h3>
+  <p>The .demo-box selector targets any element with that class, and its properties set the color, spacing and rounded corners. The :hover rule changes the background when the mouse is over the box, and transition makes the change smooth. When I changed border-radius, the corners changed straight away, which shows that each property controls one part of the design. Flexbox (display: flex) places the three boxes side by side, and gap sets the space between them.</p>
+<h3>Testing and evaluation</h3>
+<p>I tested the hover effect by moving the mouse over the box, and it changed from blue to red and back. I also changed border-radius from 16px to 40px and the corners became rounder, which showed me that each property controls one part of the design. CSS is kept in a separate file so the look can change without editing the HTML. Bootstrap is built on CSS in the same way, using ready-made classes.</p>
+</section>
+
+<section id="bootstrap">
+  <h2>Bootstrap Framework</h2>
+  <p>Bootstrap is a front-end framework made of ready-made CSS classes and components. Developers use it to build consistent, responsive pages faster, because they do not have to write all the CSS themselves. It is added to a page with a link to its stylesheet. Bootstrap also includes JavaScript components, such as menus and pop-ups, that work without writing extra code.</p>
+
+  <h3>Demo: grid, cards and buttons</h3>
+  <div class="row g-3">
+    <div class="col-md-4">
+      <div class="card"><div class="card-body">
+        <h5 class="card-title">Front end</h5>
+        <p class="card-text">What the user sees.</p>
+      </div></div>
+    </div>
+    <div class="col-md-4">
+      <div class="card"><div class="card-body">
+        <h5 class="card-title">Back end</h5>
+        <p class="card-text">Processes requests.</p>
+      </div></div>
+    </div>
+    <div class="col-md-4">
+      <div class="card"><div class="card-body">
+        <h5 class="card-title">Database</h5>
+        <p class="card-text">Stores the data.</p>
+      </div></div>
+    </div>
+  </div>
+  <button class="btn btn-primary mt-3">Primary button</button>
+  <div class="alert alert-success mt-3">This is a Bootstrap alert.</div>
+
+  <h3>The code used</h3>
+<pre><code>&lt;link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"&gt;
+
+&lt;div class="row g-3"&gt;
+  &lt;div class="col-md-4"&gt;
+    &lt;div class="card"&gt;
+      &lt;div class="card-body"&gt;
+        &lt;h5 class="card-title"&gt;Front end&lt;/h5&gt;
+        &lt;p class="card-text"&gt;What the user sees.&lt;/p&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class="col-md-4"&gt;
+    &lt;div class="card"&gt;
+      &lt;div class="card-body"&gt;
+        &lt;h5 class="card-title"&gt;Back end&lt;/h5&gt;
+        &lt;p class="card-text"&gt;Processes requests.&lt;/p&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class="col-md-4"&gt;
+    &lt;div class="card"&gt;
+      &lt;div class="card-body"&gt;
+        &lt;h5 class="card-title"&gt;Database&lt;/h5&gt;
+        &lt;p class="card-text"&gt;Stores the data.&lt;/p&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+&lt;button class="btn btn-primary mt-3"&gt;Primary button&lt;/button&gt;
+&lt;div class="alert alert-success mt-3"&gt;This is a Bootstrap alert.&lt;/div&gt;</code></pre>
+
+  <h3>How it works</h3>
+  <p>Bootstrap divides each row into 12 columns. The class col-md-4 means each card takes 4 of the 12 columns on medium screens and larger, and on small screens the cards stack. Classes such as card, btn and alert add styling without any extra CSS. The row class with g-3 adds equal spacing between the cards, so no custom margins are needed.</p>
+<h3>Testing and evaluation</h3>
+<p>I tested the hover effect by moving the mouse over the box, and it changed from blue to red and back. I also changed border-radius from 16px to 40px and the corners became rounder, which showed me that each property controls one part of the design. CSS is kept in a separate file so the look can change without editing the HTML. Bootstrap is built on CSS in the same way, using ready-made classes. I also resized the browser window and the cards stacked on small screens, which confirmed that the grid is responsive. One limitation is that Bootstrap pages can look similar, so custom CSS is still needed for a unique design.</p>
+</section>
+
+<section id="javascript">
+  <h2>JavaScript</h2>
+  <p>JavaScript is the programming language of the browser. It makes pages interactive by responding to events, such as clicks and form submissions, and by changing the page through the DOM (Document Object Model). It can also run on the server using Node.js. JavaScript is also used with other tools, such as frameworks like React, to build larger web applications.</p>
+
+  <h3>Demo: a to-do list</h3>
+  <form id="todo-form">
+    <input type="text" id="todo-input" placeholder="Add a task" aria-label="Task">
+    <button type="submit" class="btn btn-primary">Add</button>
+  </form>
+  <ul id="todo-list"></ul>
+  <p id="todo-count"></p>
+
+  <h3>The code used</h3>
+<pre><code>const form = document.getElementById("todo-form");
+const input = document.getElementById("todo-input");
+const list = document.getElementById("todo-list");
+const count = document.getElementById("todo-count");
+
+function updateCount() {
+  const total = list.children.length;
+  if (total === 0) {
+    count.textContent = "No tasks yet. Add one above.";
+  } else {
+    count.textContent = total + " task(s) left. Click a task to remove it.";
+  }
+}
+
+form.addEventListener("submit", function (event) {
+  event.preventDefault();
+  const text = input.value.trim();
+  if (text === "") {
+    return;
+  }
+  const item = document.createElement("li");
+  item.textContent = text;
+  item.style.cursor = "pointer";
+  item.addEventListener("click", function () {
+    item.remove();
+    updateCount();
+  });
+  list.appendChild(item);
+  input.value = "";
+  updateCount();
+});
+
+updateCount();</code></pre>
+
+  <h3>How it works</h3>
+  <p>JavaScript finds the form, input and list using <code>getElementById</code>. The <code>addEventListener</code> line waits for the form to be submitted. When it is, <code>preventDefault</code> stops the page reloading, <code>createElement</code> makes a new list item, and <code>appendChild</code> adds it to the list. Clicking a task removes it. The updateCount function counts the items in the list and shows either a message for an empty list or the number of tasks left.</p>
+<h3>Testing and evaluation</h3>
+<p>I tested the list by adding "Learn HTML" and "Learn CSS", then clicking "Learn HTML". It was removed and the counter changed from 2 to 1. I also clicked Add with an empty box and nothing was added, because of the if check. The list is lost when the page reloads, since it is not saved anywhere. A back end and a database would fix this, which links JavaScript back to full stack development.</p>
+</section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
